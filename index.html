@@ -86,6 +86,19 @@
     </div>
   </div>
 
+<div class="orders-overlay" id="ordersOverlay">
+  <div class="orders-backdrop" id="ordersBackdrop"></div>
+  <div class="orders-sidebar">
+    <div class="orders-header">
+      <h2>MY ORDERS</h2>
+      <button class="close-btn" id="ordersCloseBtn">&times;</button>
+    </div>
+    <div class="orders-body" id="ordersBody">
+      <p>Loading your orders...</p>
+    </div>
+  </div>
+</div>
+
 <div id="checkoutModal" class="checkout-overlay" style="display:none;">
   <div class="checkout-panel">
     <div class="checkout-header">
@@ -226,7 +239,7 @@
          <a href="#" id="contactTrigger">CONTACT</a>
         <a href="#" onclick="openCart(event)">CART</a>
         <a href="./about-page/index.html">ABOUT</a>
-        <a href="./orders-page/orders.html">MY ORDERS</a>
+        <a href="#" onclick="openOrders(event)">ORDERS</a>
       </div>
       <p class="credit">
         Made by <a href="https://github.com/khr7585">Hemanth Reddy</a>
