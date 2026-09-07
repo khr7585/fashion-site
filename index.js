@@ -10,6 +10,35 @@ function goto_login() {
 function back_to_shop() {
   window.history.back();
 }
+function scrollToCollection(e) {
+  if (e) e.preventDefault();
+  const target = document.getElementById("our-products");
+  if (target) {
+    target.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+}
+
+//DRAWER PERSISTENCE START
+const OPEN_DRAWER_KEY = "khrOpenDrawer";
+
+function setOpenDrawer(name) {
+  sessionStorage.setItem(OPEN_DRAWER_KEY, name);
+}
+function clearOpenDrawer(name) {
+  if (sessionStorage.getItem(OPEN_DRAWER_KEY) === name) {
+    sessionStorage.removeItem(OPEN_DRAWER_KEY);
+  }
+}
+function restoreOpenDrawer() {
+  const drawer = sessionStorage.getItem(OPEN_DRAWER_KEY);
+  if (!drawer) return;
+  if (drawer === "cart") openCart();
+  else if (drawer === "search") openSearch();
+  else if (drawer === "contact") openContactDrawer();
+  else if (drawer === "orders") openOrders();
+}
+//DRAWER PERSISTENCE END
+
 // TOAST-alert message
 function showToast(message, duration = 2500) {
   const toast = document.getElementById("toast");
@@ -66,7 +95,9 @@ async function logout() {
   }
 }
 loadProducts().then(() => {
-  checkAuthState();
+  checkAuthState().then(() => {
+    restoreOpenDrawer();
+  });
 });
 // END AUTH
 
@@ -149,12 +180,12 @@ function renderProducts() {
           : ""
       }
 
-      <button class="wishlist"
-        onclick="this.classList.toggle('active')">
-        <svg viewBox="0 0 24 24" stroke-width="1.8">
-          <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
-        </svg>
-      </button>
+      <button class="wishlist ${wishlist.includes(String(product.id)) ? "active" : ""}"
+  onclick="toggleWishlist(this, '${product.id}')">
+  <svg viewBox="0 0 24 24" stroke-width="1.8">
+    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+  </svg>
+</button>
 
       <img
         src="${product.image}"
@@ -199,12 +230,22 @@ function openProduct(id) {
 //SEARCH PART START
 function openSearch(e) {
   if (e) e.preventDefault();
-  document.getElementById("overlay").classList.add("open");
-  document.body.style.overflow = "hidden";
+
+  const target = document.getElementById("our-products");
+  if (target) {
+    target.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  setTimeout(() => {
+    document.getElementById("overlay").classList.add("open");
+    document.body.style.overflow = "hidden";
+    setOpenDrawer("search");
+  }, 400);
 }
 function closeSearch() {
   document.getElementById("overlay").classList.remove("open");
   document.body.style.overflow = "";
+  clearOpenDrawer("search");
 }
 document.getElementById("closeSearch").addEventListener("click", closeSearch);
 document.getElementById("backdrop").addEventListener("click", closeSearch);
@@ -456,12 +497,14 @@ function openContactDrawer() {
   contactDrawer.classList.add("open");
   contactBackdrop.classList.add("open");
   document.body.style.overflow = "hidden";
+  setOpenDrawer("contact");
 }
 
 function closeContactDrawer() {
   contactDrawer.classList.remove("open");
   contactBackdrop.classList.remove("open");
   document.body.style.overflow = "";
+  clearOpenDrawer("contact");
 }
 
 document.getElementById("contactTrigger")?.addEventListener("click", (e) => {
@@ -525,10 +568,12 @@ function openOrders(e) {
   document.getElementById("ordersOverlay").classList.add("open");
   document.body.style.overflow = "hidden";
   loadOrders();
+  setOpenDrawer("orders");
 }
 function closeOrders() {
   document.getElementById("ordersOverlay").classList.remove("open");
   document.body.style.overflow = "";
+  clearOpenDrawer("orders");
 }
 document.getElementById("ordersCloseBtn").addEventListener("click", closeOrders);
 document.getElementById("ordersBackdrop").addEventListener("click", closeOrders);
@@ -595,3 +640,34 @@ async function loadOrders() {
   }
 }
 //ORDERS HISTORY END
+
+//WISHLIST START
+const WISHLIST_STORAGE_KEY = "khrWishlist";
+
+function loadWishlist() {
+  try {
+    const stored = localStorage.getItem(WISHLIST_STORAGE_KEY);
+    return stored ? JSON.parse(stored) : [];
+  } catch (err) {
+    return [];
+  }
+}
+
+function saveWishlist() {
+  localStorage.setItem(WISHLIST_STORAGE_KEY, JSON.stringify(wishlist));
+}
+
+let wishlist = loadWishlist();
+
+function toggleWishlist(btn, productId) {
+  const idStr = String(productId);
+  if (wishlist.includes(idStr)) {
+    wishlist = wishlist.filter((id) => id !== idStr);
+    btn.classList.remove("active");
+  } else {
+    wishlist.push(idStr);
+    btn.classList.add("active");
+  }
+  saveWishlist();
+}
+//WISHLIST END
