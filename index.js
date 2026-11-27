@@ -115,16 +115,60 @@ window.addEventListener("load", handleNavbar);
 //NAVBAR END
 
 //HAMBURGER MENU START
+// const hamburgerBtn = document.getElementById("hamburgerBtn");
+// const navRight = document.getElementById("navRight");
+// hamburgerBtn.addEventListener("click", () => {
+//   navRight.classList.toggle("open");
+// });
+// navRight.querySelectorAll("a, button").forEach((el) => {
+//   el.addEventListener("click", () => {
+//     navRight.classList.remove("open");
+//   });
+// });
+// =====================================
+// MOBILE NAVIGATION
+// =====================================
+
 const hamburgerBtn = document.getElementById("hamburgerBtn");
 const navRight = document.getElementById("navRight");
-hamburgerBtn.addEventListener("click", () => {
-  navRight.classList.toggle("open");
-});
-navRight.querySelectorAll("a, button").forEach((el) => {
-  el.addEventListener("click", () => {
-    navRight.classList.remove("open");
+
+if (hamburgerBtn && navRight) {
+
+  // Open / Close menu
+  hamburgerBtn.addEventListener("click", () => {
+    const isOpen = navRight.classList.toggle("open");
+
+    hamburgerBtn.setAttribute("aria-expanded", isOpen);
   });
-});
+
+  // Close menu after clicking a navigation item
+  navRight.querySelectorAll("a, button").forEach((el) => {
+    el.addEventListener("click", () => {
+      navRight.classList.remove("open");
+      hamburgerBtn.setAttribute("aria-expanded", "false");
+    });
+  });
+
+  // Close menu when clicking outside
+  document.addEventListener("click", (e) => {
+    if (
+      !navRight.contains(e.target) &&
+      !hamburgerBtn.contains(e.target)
+    ) {
+      navRight.classList.remove("open");
+      hamburgerBtn.setAttribute("aria-expanded", "false");
+    }
+  });
+
+  // Close menu using Escape
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      navRight.classList.remove("open");
+      hamburgerBtn.setAttribute("aria-expanded", "false");
+    }
+  });
+
+}
 //HAMBURGER MENU END
 
 //PRODUCTS START

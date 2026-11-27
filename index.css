@@ -905,13 +905,13 @@ body {
     gap: 20px;
   }
 
-  .hero-content {
+  /* .hero-content {
     left: 24px;
     top: 85%;
-  }
-  .hero-content h1 {
+  } */
+  /* .hero-content h1 {
     font-size: 38px;
-  }
+  } */
   .sub {
     font-size: 11px;
   }
@@ -980,7 +980,6 @@ body {
     font-size: 18px;
   }
 }
-/* toast -alert message*/
 .toast {
   position: fixed;
   bottom: 30px;
@@ -1004,7 +1003,6 @@ body {
   opacity: 1;
   transform: translateX(-50%) translateY(0);
 }
-/*bag-wrapper:count of a items */
 .bag-wrapper {
   position: relative;
   display: inline-block;
@@ -1130,4 +1128,206 @@ body {
 }
 .order-total {
   font-weight: 600;
+}
+
+@media (max-width: 768px) {
+  .navbar {
+    padding: 14px 22px;
+    min-height: 60px;
+  }
+
+  .logo {
+    font-size: 32px;
+    letter-spacing: 4px;
+  }
+
+  .hamburger span {
+    width: 30px;
+    height: 2px;
+  }
+
+  .hamburger {
+    gap: 7px;
+  }
+
+  .nav-right {
+    padding: 28px 24px;
+    gap: 25px;
+  }
+
+  .nav-links {
+    gap: 24px;
+  }
+
+  .nav-links li {
+    font-size: 18px;
+  }
+
+  .nav-bag {
+    align-items: center;
+    gap: 25px;
+  }
+
+  .login {
+    font-size: 15px;
+    padding: 10px 22px;
+  }
+
+  .bag-wrapper a {
+    font-size: 20px;
+  }
+
+  .hero {
+    min-height: 100svh;
+    height: 100svh;
+    background-position: center center;
+  }
+
+  .hero-content {
+    left: 26px;
+    right: 20px;
+    top: auto;
+    bottom: 24%;
+    transform: none;
+  }
+
+  .sub {
+    font-size: 13px;
+    letter-spacing: 3px;
+    margin-bottom: 18px;
+  }
+
+  .label-line {
+    width: 70px;
+    margin-bottom: 14px;
+  }
+
+  .hero-content h1 {
+    font-size: clamp(40px, 8vw, 54px);
+    line-height: 1.12;
+    font-weight: 400;
+  }
+
+  .buttons {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 26px;
+  }
+
+  .buttons .btn {
+    width: auto;
+    min-height: 48px;
+    padding: 13px 20px;
+    font-size: 12px;
+    letter-spacing: 1.2px;
+  }
+
+  .buttons .primary {
+    padding: 14px 20px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 420px) {
+  .navbar {
+    padding: 12px 18px;
+  }
+
+  .logo {
+    font-size: 29px;
+  }
+
+  .hero-content {
+    left: 22px;
+    right: 16px;
+    bottom: 23%;
+  }
+
+  .hero-content h1 {
+    font-size: 39px;
+    line-height: 1.12;
+  }
+
+  .sub {
+    font-size: 11px;
+    letter-spacing: 2.5px;
+  }
+
+  .buttons {
+    gap: 10px;
+    margin-top: 22px;
+  }
+
+  .buttons .btn,
+  .buttons .primary {
+    padding: 12px 14px;
+    font-size: 10px;
+    letter-spacing: 1px;
+  }
+}
+
+@media (max-width: 768px) {
+  .nav-right {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    gap: 25px;
+    padding: 0 25px;
+
+    background: rgba(10, 10, 10, 0.97);
+
+    max-height: 0;
+    overflow: hidden;
+
+    transition:
+      max-height 0.4s ease,
+      padding 0.3s ease;
+  }
+
+  .nav-right.open {
+    max-height: 350px;
+    padding: 25px;
+  }
+
+  .nav-links {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    margin: 0;
+    padding: 0;
+  }
+
+  .nav-links li {
+    font-size: 17px;
+    width: 100%;
+  }
+
+  .nav-links li a {
+    display: block;
+    padding: 5px 0;
+  }
+
+  .nav-bag {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+  }
+
+  .login {
+    font-size: 14px;
+    padding: 10px 22px;
+  }
+
+  .bag-wrapper a {
+    font-size: 20px;
+  }
 }
