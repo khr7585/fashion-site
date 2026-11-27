@@ -128,7 +128,7 @@ navRight.querySelectorAll("a, button").forEach((el) => {
 //HAMBURGER MENU END
 
 //PRODUCTS START
-let products=[];
+let products = [];
 
 const productGrid = document.getElementById("productGrid");
 async function loadProducts() {
@@ -408,8 +408,10 @@ function renderSummary() {
         <span>$${(price * item.quantity).toFixed(2)}</span>
       </div>`;
   });
-  document.getElementById("summarySubtotal").textContent = `$${subtotal.toFixed(2)}`;
-  document.getElementById("summaryTotal").textContent = `$${subtotal.toFixed(2)}`;
+  document.getElementById("summarySubtotal").textContent =
+    `$${subtotal.toFixed(2)}`;
+  document.getElementById("summaryTotal").textContent =
+    `$${subtotal.toFixed(2)}`;
   checkoutData.total = subtotal;
   const proceedbtn = document.getElementById("proceedToPayment");
   if (stockIssue) {
@@ -431,7 +433,11 @@ document.getElementById("payNowBtn").addEventListener("click", async () => {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       credentials: "include",
-      body: JSON.stringify({ amount: checkoutData.total, currency: "INR", cart: checkoutData.cart }),
+      body: JSON.stringify({
+        amount: checkoutData.total,
+        currency: "INR",
+        cart: checkoutData.cart,
+      }),
     });
     if (res.status === 401) {
       alert("Please log in to complete your purchase.");
@@ -439,10 +445,10 @@ document.getElementById("payNowBtn").addEventListener("click", async () => {
       return;
     }
     if (res.status === 409) {
-  const data = await res.json();
-  showToast(data.error);
-  return;
-}
+      const data = await res.json();
+      showToast(data.error);
+      return;
+    }
     if (!res.ok) throw new Error("Order creation failed");
     order = await res.json();
     console.log(order);
@@ -459,26 +465,26 @@ document.getElementById("payNowBtn").addEventListener("click", async () => {
     description: "Order Payment",
     order_id: order.id,
     handler: async function (response) {
-  const verifyRes = await fetch(`${API_URL}/api/verify-payment`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    credentials: "include",
-    body: JSON.stringify({
-      ...response,
-      address: checkoutData.address,
-      cart: checkoutData.cart,
-    }),
-  });
-  const result = await verifyRes.json();
-  if (result.success) {
-    document.getElementById("checkoutModal").style.display = "none";
-    cart = [];
-    updateCart();
-    showToast("Order placed successfully!");
-  } else {
-    showToast(result.message || "Payment verification failed.");
-  }
-},
+      const verifyRes = await fetch(`${API_URL}/api/verify-payment`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "include",
+        body: JSON.stringify({
+          ...response,
+          address: checkoutData.address,
+          cart: checkoutData.cart,
+        }),
+      });
+      const result = await verifyRes.json();
+      if (result.success) {
+        document.getElementById("checkoutModal").style.display = "none";
+        cart = [];
+        updateCart();
+        showToast("Order placed successfully!");
+      } else {
+        showToast(result.message || "Payment verification failed.");
+      }
+    },
     prefill: {
       name: checkoutData.address.fullName,
       contact: checkoutData.address.phone,
@@ -490,8 +496,90 @@ document.getElementById("payNowBtn").addEventListener("click", async () => {
 //RAZORPAY END
 
 //CONTACT START
+// const contactDrawer = document.getElementById("contactDrawer");
+// const contactBackdrop = document.getElementById("contactBackdrop");
+
+// function openContactDrawer() {
+//   contactDrawer.classList.add("open");
+//   contactBackdrop.classList.add("open");
+//   document.body.style.overflow = "hidden";
+//   setOpenDrawer("contact");
+// }
+
+// function closeContactDrawer() {
+//   contactDrawer.classList.remove("open");
+//   contactBackdrop.classList.remove("open");
+//   document.body.style.overflow = "";
+//   clearOpenDrawer("contact");
+// }
+
+// document.getElementById("contactTrigger")?.addEventListener("click", (e) => {
+//   e.preventDefault();
+//   openContactDrawer();
+// });
+
+// document
+//   .getElementById("closeContactDrawer")
+//   .addEventListener("click", closeContactDrawer);
+// contactBackdrop.addEventListener("click", closeContactDrawer);
+// document.addEventListener("keydown", (e) => {
+//   if (e.key === "Escape") closeContactDrawer();
+// });
+
+// const CONTACT_API_URL = "https://fashion-site-0onq.onrender.com/api/contact";
+
+// document.getElementById("contactForm").addEventListener("submit", async (e) => {
+//   e.preventDefault();
+//   const submitBtn = document.getElementById("submitBtn");
+//   const status = document.getElementById("formStatus");
+
+//   const payload = {
+//     name: document.getElementById("name").value.trim(),
+//     email: document.getElementById("email").value.trim(),
+//     phone: document.getElementById("phone").value.trim(),
+//     reason: document.getElementById("reason").value,
+//     message: document.getElementById("message").value.trim(),
+//   };
+
+//   submitBtn.disabled = true;
+//   submitBtn.textContent = "SENDING...";
+//   status.textContent = "";
+//   status.className = "form-status";
+
+//   try {
+//     const res = await fetch(CONTACT_API_URL, {
+//       method: "POST",
+//       headers: { "Content-Type": "application/json" },
+//       body: JSON.stringify(payload),
+//     });
+//     const text = await res.text();
+//     let data;
+
+//     try {
+//       data = JSON.parse(text);
+//     } catch {
+//       throw new Error("Server returned an invalid response. Please try again.");
+//     }
+
+//     if (!res.ok) {
+//       throw new Error(data.error || "Something went wrong");
+//     }
+
+//     status.textContent = "Message sent — we'll get back to you soon.";
+//     status.classList.add("success");
+//     document.getElementById("contactForm").reset();
+//   } catch (err) {
+//     status.textContent = err.message || "Couldn't send message. Try again.";
+//     status.classList.add("error");
+//   } finally {
+//     submitBtn.disabled = false;
+//     submitBtn.textContent = "SEND MESSAGE";
+//   }
+// });
 const contactDrawer = document.getElementById("contactDrawer");
 const contactBackdrop = document.getElementById("contactBackdrop");
+
+
 
 function openContactDrawer() {
   contactDrawer.classList.add("open");
@@ -499,6 +587,7 @@ function openContactDrawer() {
   document.body.style.overflow = "hidden";
   setOpenDrawer("contact");
 }
+
 
 function closeContactDrawer() {
   contactDrawer.classList.remove("open");
@@ -515,15 +604,23 @@ document.getElementById("contactTrigger")?.addEventListener("click", (e) => {
 document
   .getElementById("closeContactDrawer")
   .addEventListener("click", closeContactDrawer);
+
 contactBackdrop.addEventListener("click", closeContactDrawer);
+
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") closeContactDrawer();
 });
 
-const CONTACT_API_URL = "https://fashion-site-0onq.onrender.com";
+
+
+const CONTACT_API_URL =
+  "https://fashion-site-0onq.onrender.com/api/contact";
+
+
 
 document.getElementById("contactForm").addEventListener("submit", async (e) => {
   e.preventDefault();
+
   const submitBtn = document.getElementById("submitBtn");
   const status = document.getElementById("formStatus");
 
@@ -537,25 +634,68 @@ document.getElementById("contactForm").addEventListener("submit", async (e) => {
 
   submitBtn.disabled = true;
   submitBtn.textContent = "SENDING...";
+
   status.textContent = "";
   status.className = "form-status";
+
+  const controller = new AbortController();
+
+  const timeout = setTimeout(() => {
+    controller.abort();
+  }, 30000);
 
   try {
     const res = await fetch(CONTACT_API_URL, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: {
+        "Content-Type": "application/json",
+      },
       body: JSON.stringify(payload),
+      signal: controller.signal,
     });
-    const data = await res.json();
-    if (!res.ok) throw new Error(data.error || "Something went wrong");
 
-    status.textContent = "Message sent — we'll get back to you soon.";
+    const text = await res.text();
+
+    let data;
+
+    try {
+      data = JSON.parse(text);
+    } catch {
+      throw new Error(
+        "Server returned an invalid response. Please try again."
+      );
+    }
+
+    if (!res.ok) {
+      throw new Error(data.error || "Something went wrong.");
+    }
+
+    status.textContent =
+      "Message sent — we'll get back to you soon.";
+
     status.classList.add("success");
+
     document.getElementById("contactForm").reset();
+
   } catch (err) {
-    status.textContent = err.message || "Couldn't send message. Try again.";
+
+    if (err.name === "AbortError") {
+      status.textContent =
+        "Request timed out. Please try again.";
+    }
+
+    else {
+      status.textContent =
+        err.message || "Couldn't send message. Try again.";
+    }
+
     status.classList.add("error");
+
   } finally {
+
+    clearTimeout(timeout);
+
+    // Restore button
     submitBtn.disabled = false;
     submitBtn.textContent = "SEND MESSAGE";
   }
@@ -575,15 +715,21 @@ function closeOrders() {
   document.body.style.overflow = "";
   clearOpenDrawer("orders");
 }
-document.getElementById("ordersCloseBtn").addEventListener("click", closeOrders);
-document.getElementById("ordersBackdrop").addEventListener("click", closeOrders);
+document
+  .getElementById("ordersCloseBtn")
+  .addEventListener("click", closeOrders);
+document
+  .getElementById("ordersBackdrop")
+  .addEventListener("click", closeOrders);
 
 async function loadOrders() {
   const container = document.getElementById("ordersBody");
   container.innerHTML = `<p>Loading your orders...</p>`;
 
   try {
-    const res = await fetch(`${API_URL}/api/orders`, { credentials: "include" });
+    const res = await fetch(`${API_URL}/api/orders`, {
+      credentials: "include",
+    });
 
     if (res.status === 401) {
       container.innerHTML = `<p>Please log in to view your orders.</p>`;
