@@ -115,33 +115,16 @@ window.addEventListener("load", handleNavbar);
 //NAVBAR END
 
 //HAMBURGER MENU START
-// const hamburgerBtn = document.getElementById("hamburgerBtn");
-// const navRight = document.getElementById("navRight");
-// hamburgerBtn.addEventListener("click", () => {
-//   navRight.classList.toggle("open");
-// });
-// navRight.querySelectorAll("a, button").forEach((el) => {
-//   el.addEventListener("click", () => {
-//     navRight.classList.remove("open");
-//   });
-// });
-// =====================================
-// MOBILE NAVIGATION
-// =====================================
-
 const hamburgerBtn = document.getElementById("hamburgerBtn");
 const navRight = document.getElementById("navRight");
 
 if (hamburgerBtn && navRight) {
-
-  // Open / Close menu
   hamburgerBtn.addEventListener("click", () => {
     const isOpen = navRight.classList.toggle("open");
 
     hamburgerBtn.setAttribute("aria-expanded", isOpen);
   });
 
-  // Close menu after clicking a navigation item
   navRight.querySelectorAll("a, button").forEach((el) => {
     el.addEventListener("click", () => {
       navRight.classList.remove("open");
@@ -149,25 +132,19 @@ if (hamburgerBtn && navRight) {
     });
   });
 
-  // Close menu when clicking outside
   document.addEventListener("click", (e) => {
-    if (
-      !navRight.contains(e.target) &&
-      !hamburgerBtn.contains(e.target)
-    ) {
+    if (!navRight.contains(e.target) && !hamburgerBtn.contains(e.target)) {
       navRight.classList.remove("open");
       hamburgerBtn.setAttribute("aria-expanded", "false");
     }
   });
 
-  // Close menu using Escape
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
       navRight.classList.remove("open");
       hamburgerBtn.setAttribute("aria-expanded", "false");
     }
   });
-
 }
 //HAMBURGER MENU END
 
@@ -623,15 +600,12 @@ document.getElementById("payNowBtn").addEventListener("click", async () => {
 const contactDrawer = document.getElementById("contactDrawer");
 const contactBackdrop = document.getElementById("contactBackdrop");
 
-
-
 function openContactDrawer() {
   contactDrawer.classList.add("open");
   contactBackdrop.classList.add("open");
   document.body.style.overflow = "hidden";
   setOpenDrawer("contact");
 }
-
 
 function closeContactDrawer() {
   contactDrawer.classList.remove("open");
@@ -655,12 +629,7 @@ document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") closeContactDrawer();
 });
 
-
-
-const CONTACT_API_URL =
-  "https://fashion-site-0onq.onrender.com/api/contact";
-
-
+const CONTACT_API_URL = "https://fashion-site-0onq.onrender.com/api/contact";
 
 document.getElementById("contactForm").addEventListener("submit", async (e) => {
   e.preventDefault();
@@ -705,38 +674,27 @@ document.getElementById("contactForm").addEventListener("submit", async (e) => {
     try {
       data = JSON.parse(text);
     } catch {
-      throw new Error(
-        "Server returned an invalid response. Please try again."
-      );
+      throw new Error("Server returned an invalid response. Please try again.");
     }
 
     if (!res.ok) {
       throw new Error(data.error || "Something went wrong.");
     }
 
-    status.textContent =
-      "Message sent — we'll get back to you soon.";
+    status.textContent = "Message sent — we'll get back to you soon.";
 
     status.classList.add("success");
 
     document.getElementById("contactForm").reset();
-
   } catch (err) {
-
     if (err.name === "AbortError") {
-      status.textContent =
-        "Request timed out. Please try again.";
-    }
-
-    else {
-      status.textContent =
-        err.message || "Couldn't send message. Try again.";
+      status.textContent = "Request timed out. Please try again.";
+    } else {
+      status.textContent = err.message || "Couldn't send message. Try again.";
     }
 
     status.classList.add("error");
-
   } finally {
-
     clearTimeout(timeout);
 
     // Restore button
